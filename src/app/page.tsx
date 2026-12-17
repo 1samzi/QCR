@@ -18,7 +18,16 @@ export default function Home() {
           aria-hidden="true"
           className="absolute -right-24 top-1/2 h-[520px] w-[520px] -translate-y-1/2 rounded-full border-[48px] border-white/5 md:h-[720px] md:w-[720px]"
         />
-        <div className="container-x relative grid items-center gap-10 py-16 md:grid-cols-[1fr_auto] md:py-28">
+        <div className="container-x relative grid items-center gap-8 py-12 md:grid-cols-[1fr_auto] md:gap-10 md:py-24">
+          <Image
+            src="/crest-light.png"
+            alt="Queen City Roundnet crest"
+            width={380}
+            height={380}
+            priority
+            sizes="(min-width: 1024px) 380px, (min-width: 768px) 300px, 160px"
+            className="order-first h-40 w-40 md:order-last md:h-[300px] md:w-[300px] lg:h-[380px] lg:w-[380px]"
+          />
           <div>
             <p className="eyebrow mb-4 text-crest">Regina, Saskatchewan</p>
             <h1 className="display text-6xl sm:text-7xl lg:text-8xl">
@@ -36,7 +45,6 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <Image src="/crest.png" alt="Queen City Roundnet crest" width={300} height={300} priority className="hidden md:block" />
         </div>
       </section>
 

@@ -49,7 +49,7 @@ export function Footer() {
       <div className="container-x grid gap-10 py-12 md:grid-cols-3">
         <div>
           <Link href="/" className="inline-flex items-center gap-3">
-            <Image src="/crest.png" alt="" width={64} height={64} />
+            <Image src="/crest-light.png" alt="" width={88} height={88} />
             <span className="display text-2xl">
               Queen City
               <br />

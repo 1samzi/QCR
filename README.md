@@ -58,7 +58,6 @@ Netlify also works with its Next.js runtime.
 
 ## TODO before launch
 
-- [ ] Real crest: replace `public/crest.png` and `src/app/icon.png`; regenerate `public/og.png` (1200x630)
 - [ ] Godspeed logo: `public/godspeed.png`
 - [ ] Godspeed address: `partner.address` in `src/lib/site.ts`
 - [ ] GST registration number: `site.gstNumber` in `src/lib/site.ts`
@@ -68,4 +67,12 @@ Netlify also works with its Next.js runtime.
 - [ ] Event results and photos
 - [ ] Switch Stripe to live keys
 
-Placeholder images were made with `node scripts/make-placeholders.mjs`.
+## Crest
+
+The crest source is `assets/crest-source.png`. Run `node scripts/process-crest.mjs` to regenerate:
+
+- `public/crest.png`: transparent, original colours, for light backgrounds
+- `public/crest-light.png`: transparent, white version for the black header, hero and footer
+- `src/app/icon.png`, `src/app/apple-icon.png` and `public/og.png`
+
+Other placeholder images were made with `node scripts/make-placeholders.mjs`.

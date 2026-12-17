@@ -29,8 +29,8 @@ export function Header() {
     <header className="on-dark sticky top-0 z-40 border-b border-white/10 bg-ink text-white">
       <div className="container-x flex h-16 items-center gap-4 md:h-20">
         <Link href="/" className="flex shrink-0 items-center gap-3" aria-label={`${site.name} home`} onClick={() => setOpen(false)}>
-          {/* TODO: replace /public/crest.png with the real crest */}
-          <Image src="/crest.png" alt="" width={56} height={56} className="h-11 w-11 md:h-14 md:w-14" priority />
+          {/* Badge-only white crest for the black header (see scripts/process-crest.mjs) */}
+          <Image src="/crest-badge-light.png" alt="" width={60} height={60} className="h-12 w-12 md:h-[60px] md:w-[60px]" priority />
           <span className="display hidden text-xl sm:block">
             Queen City <span className="text-crest">Roundnet</span>
           </span>

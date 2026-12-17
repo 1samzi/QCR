@@ -69,6 +69,7 @@ export function receiptEmail(order: Order) {
 
   const html = `<!doctype html><html><body style="margin:0;background:#fff;font-family:Arial,Helvetica,sans-serif;color:#111">
 <div style="background:#111;color:#fff;padding:24px;text-align:center">
+  <img src="${site.url}/crest-light.png" width="96" height="96" alt="${esc(site.name)} crest" style="display:block;margin:0 auto 8px">
   <div style="font-size:24px;font-weight:bold;letter-spacing:1px;text-transform:uppercase">${esc(site.name)}</div>
 </div>
 <div style="max-width:560px;margin:0 auto;padding:24px">

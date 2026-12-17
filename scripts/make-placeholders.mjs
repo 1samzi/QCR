@@ -1,5 +1,5 @@
 // Generates placeholder images in /public. Run: node scripts/make-placeholders.mjs
-// TODO: replace public/crest.png, public/godspeed.png and public/products/* with real artwork/photos.
+// TODO: replace public/godspeed.png and public/products/* with real artwork/photos.
 import sharp from "sharp";
 import { mkdirSync, writeFileSync } from "node:fs";
 
@@ -51,11 +51,10 @@ const variants = [
   ["club-shirt-grey", "#CFCFCD", "#111111"],
 ];
 
-const jobs = [
-  sharp(Buffer.from(crest)).png().toFile("public/crest.png"),
-  sharp(Buffer.from(godspeed)).png().toFile("public/godspeed.png"),
-  sharp(Buffer.from(og)).png().toFile("public/og.png"),
-];
+// The real crest and OG image now come from scripts/process-crest.mjs.
+void crest;
+void og;
+const jobs = [sharp(Buffer.from(godspeed)).png().toFile("public/godspeed.png")];
 for (const [slug, body, ink] of variants) {
   jobs.push(sharp(Buffer.from(shirt({ body, ink, label: "FRONT" }))).jpeg({ quality: 82 }).toFile(`public/products/${slug}-front.jpg`));
   jobs.push(sharp(Buffer.from(shirt({ body, ink, label: "BACK", back: true }))).jpeg({ quality: 82 }).toFile(`public/products/${slug}-back.jpg`));
