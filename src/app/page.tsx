@@ -1,69 +1,133 @@
 import Image from "next/image";
+import Link from "next/link";
+import { ProductCard } from "@/components/product-card";
+import { SectionHeading } from "@/components/ui";
+import { InstagramIcon } from "@/components/icons";
+import { products } from "@/data/products";
+import { events } from "@/data/events";
+import { partner, site } from "@/lib/site";
 
 export default function Home() {
+  const featured = products.filter((p) => p.featured).slice(0, 4);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <>
+      {/* Hero. TODO: swap the dark band for a full-width club photo when available. */}
+      <section className="on-dark relative overflow-hidden bg-ink text-white">
+        <div
+          aria-hidden="true"
+          className="absolute -right-24 top-1/2 h-[520px] w-[520px] -translate-y-1/2 rounded-full border-[48px] border-white/5 md:h-[720px] md:w-[720px]"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+        <div className="container-x relative grid items-center gap-10 py-16 md:grid-cols-[1fr_auto] md:py-28">
+          <div>
+            <p className="eyebrow mb-4 text-crest">Regina, Saskatchewan</p>
+            <h1 className="display text-6xl sm:text-7xl lg:text-8xl">
+              Queen City
+              <br />
+              Roundnet
+            </h1>
+            <p className="mt-5 text-xl text-crest md:text-2xl">{site.tagline}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/shop" className="btn btn-light">
+                Shop the kit
+              </Link>
+              <Link href="/about#play" className="btn btn-ghost-light">
+                Join a game
+              </Link>
+            </div>
+          </div>
+          <Image src="/crest.png" alt="Queen City Roundnet crest" width={300} height={300} priority className="hidden md:block" />
+        </div>
+      </section>
+
+      {/* Off-season notice */}
+      <section className="container-x -mt-px py-10">
+        <div className="grid gap-4 border-2 border-ink p-6 md:grid-cols-[auto_1fr_auto] md:items-center md:p-8">
+          <p className="display text-3xl">Off-season</p>
+          <p className="text-lg md:border-l-2 md:border-crest md:pl-6">
+            Regina winters are too cold for roundnet. We&apos;re back on the courts in <strong>May/June</strong>. The shop is open now.
           </p>
+          <Link href="/shop" className="btn btn-primary">
+            Shop now
+          </Link>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
+      </section>
+
+      {/* Featured shirts */}
+      <section className="container-x py-10" aria-label="Featured shirts">
+        <SectionHeading title="Club shirts" href="/shop" linkLabel="Shop all" />
+        <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          {featured.map((p) => (
+            <ProductCard key={p.id} product={p} />
+          ))}
+        </div>
+        <p className="mt-6 text-sm text-neutral-600">{site.leadTimeNote}</p>
+      </section>
+
+      {/* About teaser */}
+      <section className="mt-10 bg-crest">
+        <div className="container-x grid gap-8 py-16 md:grid-cols-2 md:items-center">
+          <h2 className="display text-5xl md:text-6xl">About the club</h2>
+          <div>
+            <p className="text-lg leading-relaxed">
+              We&apos;re a diverse group united by a passion for roundnet. In season we run weekly pickup games, often at Kiwanis Park.
+              Beginners and seasoned players are all welcome.
+            </p>
+            <Link href="/about" className="btn btn-primary mt-6">
+              More about us
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Godspeed partner */}
+      <section className="container-x py-16" aria-labelledby="partner-heading">
+        <div className="grid items-center gap-8 border-2 border-ink md:grid-cols-2">
+          <div className="flex h-full items-center justify-center bg-white p-10">
+            <Image src={partner.logo} alt={`${partner.name} logo`} width={360} height={120} />
+          </div>
+          <div className="on-dark h-full bg-ink p-8 text-white md:p-12">
+            <p className="eyebrow mb-3 text-crest">Our partner</p>
+            <h2 id="partner-heading" className="display text-4xl md:text-5xl">
+              {partner.name}
+            </h2>
+            <p className="mt-4 text-lg text-crest">Proud partner of Queen City Roundnet. Pick up your order at Godspeed.</p>
+            <a href={partner.instagram.url} target="_blank" rel="noopener noreferrer" className="btn btn-light mt-6">
+              <InstagramIcon /> {partner.instagram.handle}
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Recent events */}
+      <section className="container-x pb-16" aria-label="Recent events">
+        <SectionHeading title="Recent events" href="/events" linkLabel="All events" />
+        <ul className="grid gap-6 md:grid-cols-3">
+          {events.map((e) => (
+            <li key={e.id} className={`flex flex-col p-6 ${e.status === "upcoming" ? "on-dark bg-ink text-white" : "border-2 border-ink"}`}>
+              <p className={`eyebrow ${e.status === "upcoming" ? "text-crest" : "text-steel"}`}>
+                {e.status === "upcoming" ? "Coming" : "Wrapped"} &middot; {e.when}
+              </p>
+              <h3 className="display mt-2 text-3xl">{e.title}</h3>
+              <p className={`mt-3 ${e.status === "upcoming" ? "text-crest" : "text-neutral-700"}`}>{e.summary}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Instagram CTA */}
+      <section className="on-dark bg-ink text-white">
+        <div className="container-x flex flex-col items-start gap-6 py-14 md:flex-row md:items-center md:justify-between">
+          <div>
+            <p className="eyebrow mb-2 text-crest">Follow the club</p>
+            <h2 className="display text-4xl md:text-5xl">{site.instagram.handle}</h2>
+            <p className="mt-3 text-crest">Game times, events and new kit drops. DM us to play.</p>
+          </div>
+          <a href={site.instagram.url} target="_blank" rel="noopener noreferrer" className="btn btn-light">
+            <InstagramIcon /> Follow on Instagram
           </a>
         </div>
-      </main>
-    </div>
+      </section>
+    </>
   );
 }
