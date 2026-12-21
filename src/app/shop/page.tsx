@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/ui";
 import { ShopGrid } from "./shop-grid";
+import { photos } from "@/data/photos";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 export default function ShopPage() {
   return (
     <>
-      <PageHero eyebrow="Official club store" title="Shop">
+      <PageHero eyebrow="Official club store" title="Shop" photo={photos.jumpHit}>
         Club shirts from $60. Add your name and number on the back for $75. All orders are picked up at Godspeed in Regina.
       </PageHero>
       <div className="container-x py-10">

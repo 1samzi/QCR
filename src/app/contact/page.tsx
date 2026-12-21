@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/ui";
 import { FacebookIcon, InstagramIcon } from "@/components/icons";
+import { photos } from "@/data/photos";
 import { site } from "@/lib/site";
 import { ContactForm } from "./contact-form";
 
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <PageHero eyebrow="Get in touch" title="Contact">
+      <PageHero eyebrow="Get in touch" title="Contact" photo={photos.qcrBall}>
         Questions about games, orders or returns? Send us a message.
       </PageHero>
       <div className="container-x grid gap-12 py-14 md:grid-cols-[1fr_320px]">

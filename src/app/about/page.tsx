@@ -1,18 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageHero } from "@/components/ui";
+import { CoverPhoto, PageHero } from "@/components/ui";
 import { InstagramIcon } from "@/components/icons";
+import { photos } from "@/data/photos";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Queen City Roundnet is a diverse group united by a passion for roundnet (Spikeball), with weekly pickup games at Kiwanis Park, Regina.",
+  description:
+    "Queen City Roundnet is a diverse group united by a passion for roundnet (Spikeball), with weekly pickup games at Kiwanis Park, Regina.",
 };
 
 export default function AboutPage() {
   return (
     <>
-      <PageHero eyebrow="The club" title="About us">
+      <PageHero eyebrow="The club" title="About us" photo={photos.legislatureRally}>
         A registered roundnet club in Regina, Saskatchewan.
       </PageHero>
 
@@ -28,6 +30,10 @@ export default function AboutPage() {
               In season we run weekly pickup games, often at <strong>Kiwanis Park, Regina</strong>. We also host SpikeFest, our yearly
               tournament. TODO: add a little more club history (founded, members, achievements).
             </p>
+          </div>
+
+          <div className="relative mt-8 aspect-[16/9]">
+            <CoverPhoto photo={photos.group} sizes="(min-width: 768px) 66vw, 100vw" />
           </div>
 
           <h2 id="play" className="display mb-4 mt-12 scroll-mt-28 text-3xl">
@@ -52,22 +58,27 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <aside className="on-dark h-fit bg-ink p-8 text-white">
-          <h2 className="display text-2xl">At a glance</h2>
-          <dl className="mt-4 space-y-4">
-            <div>
-              <dt className="eyebrow text-crest">Where</dt>
-              <dd>Kiwanis Park, Regina (in season)</dd>
-            </div>
-            <div>
-              <dt className="eyebrow text-crest">When</dt>
-              <dd>Weekly pickup, May/June to fall</dd>
-            </div>
-            <div>
-              <dt className="eyebrow text-crest">Who</dt>
-              <dd>Everyone. All levels welcome.</dd>
-            </div>
-          </dl>
+        <aside className="on-dark h-fit bg-ink text-white">
+          <div className="relative aspect-[4/3]">
+            <CoverPhoto photo={photos.parkRally} sizes="(min-width: 768px) 33vw, 100vw" />
+          </div>
+          <div className="p-8">
+            <h2 className="display text-2xl">At a glance</h2>
+            <dl className="mt-4 space-y-4">
+              <div>
+                <dt className="eyebrow text-crest">Where</dt>
+                <dd>Kiwanis Park, Regina (in season)</dd>
+              </div>
+              <div>
+                <dt className="eyebrow text-crest">When</dt>
+                <dd>Weekly pickup, May/June to fall</dd>
+              </div>
+              <div>
+                <dt className="eyebrow text-crest">Who</dt>
+                <dd>Everyone. All levels welcome.</dd>
+              </div>
+            </dl>
+          </div>
         </aside>
       </div>
     </>

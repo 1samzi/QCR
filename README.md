@@ -20,6 +20,7 @@ The site runs without any keys. Checkout shows a "payments aren't set up" messag
 | --- | --- |
 | Products, prices (cents, before tax), images, size guide | `src/data/products.ts` |
 | Events | `src/data/events.ts` |
+| Club photos (files, alt text, crop position) | `src/assets/photos/`, `src/data/photos.ts` |
 | Club info, socials, off-season message, lead-time note, Godspeed address, GST number | `src/lib/site.ts` |
 | Refund policy text | `src/components/refund-policy.tsx` |
 | Tax rates and rounding | `src/lib/money.ts` |
@@ -63,8 +64,7 @@ Netlify also works with its Next.js runtime.
 - [ ] GST registration number: `site.gstNumber` in `src/lib/site.ts`
 - [ ] Product photos: `public/products/*` (square), and fabric/fit copy in `src/data/products.ts`
 - [ ] Size guide measurements in `src/data/products.ts`
-- [ ] Hero photo for the home page (optional)
-- [ ] Event results and photos
+- [ ] Event results
 - [ ] Switch Stripe to live keys
 
 ## Crest

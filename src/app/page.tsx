@@ -1,10 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ProductCard } from "@/components/product-card";
-import { SectionHeading } from "@/components/ui";
+import { CoverPhoto, SectionHeading } from "@/components/ui";
 import { InstagramIcon } from "@/components/icons";
 import { products } from "@/data/products";
 import { events } from "@/data/events";
+import { photos } from "@/data/photos";
 import { partner, site } from "@/lib/site";
 
 export default function Home() {
@@ -12,22 +13,13 @@ export default function Home() {
 
   return (
     <>
-      {/* Hero. TODO: swap the dark band for a full-width club photo when available. */}
+      {/* Hero: photo above the text on mobile, full-bleed behind it from md up. */}
       <section className="on-dark relative overflow-hidden bg-ink text-white">
-        <div
-          aria-hidden="true"
-          className="absolute -right-24 top-1/2 h-[520px] w-[520px] -translate-y-1/2 rounded-full border-[48px] border-white/5 md:h-[720px] md:w-[720px]"
-        />
-        <div className="container-x relative grid items-center gap-8 py-12 md:grid-cols-[1fr_auto] md:gap-10 md:py-24">
-          <Image
-            src="/crest-light.png"
-            alt="Queen City Roundnet crest"
-            width={380}
-            height={380}
-            priority
-            sizes="(min-width: 1024px) 380px, (min-width: 768px) 300px, 160px"
-            className="order-first h-40 w-40 md:order-last md:h-[300px] md:w-[300px] lg:h-[380px] lg:w-[380px]"
-          />
+        <div className="relative aspect-[4/3] md:absolute md:inset-0 md:aspect-auto">
+          <CoverPhoto photo={photos.summerRally} sizes="100vw" priority />
+          <div aria-hidden="true" className="absolute inset-0 hidden bg-linear-to-r from-ink/85 via-ink/55 via-35% to-transparent to-60% md:block" />
+        </div>
+        <div className="container-x relative py-10 md:py-28 lg:py-36">
           <div>
             <p className="eyebrow mb-4 text-crest">Regina, Saskatchewan</p>
             <h1 className="display text-6xl sm:text-7xl lg:text-8xl">
@@ -75,8 +67,11 @@ export default function Home() {
       {/* About teaser */}
       <section className="mt-10 bg-crest">
         <div className="container-x grid gap-8 py-16 md:grid-cols-2 md:items-center">
-          <h2 className="display text-5xl md:text-6xl">About the club</h2>
+          <div className="relative aspect-[3/2]">
+            <CoverPhoto photo={photos.group} sizes="(min-width: 768px) 50vw, 100vw" />
+          </div>
           <div>
+            <h2 className="display mb-5 text-5xl md:text-6xl">About the club</h2>
             <p className="text-lg leading-relaxed">
               We&apos;re a diverse group united by a passion for roundnet. In season we run weekly pickup games, often at Kiwanis Park.
               Beginners and seasoned players are all welcome.
@@ -112,12 +107,17 @@ export default function Home() {
         <SectionHeading title="Recent events" href="/events" linkLabel="All events" />
         <ul className="grid gap-6 md:grid-cols-3">
           {events.map((e) => (
-            <li key={e.id} className={`flex flex-col p-6 ${e.status === "upcoming" ? "on-dark bg-ink text-white" : "border-2 border-ink"}`}>
-              <p className={`eyebrow ${e.status === "upcoming" ? "text-crest" : "text-steel"}`}>
-                {e.status === "upcoming" ? "Coming" : "Wrapped"} &middot; {e.when}
-              </p>
-              <h3 className="display mt-2 text-3xl">{e.title}</h3>
-              <p className={`mt-3 ${e.status === "upcoming" ? "text-crest" : "text-neutral-700"}`}>{e.summary}</p>
+            <li key={e.id} className={`flex flex-col ${e.status === "upcoming" ? "on-dark bg-ink text-white" : "border-2 border-ink"}`}>
+              <div className="relative aspect-[3/2]">
+                <CoverPhoto photo={e.photo} sizes="(min-width: 768px) 33vw, 100vw" />
+              </div>
+              <div className="p-6">
+                <p className={`eyebrow ${e.status === "upcoming" ? "text-crest" : "text-steel"}`}>
+                  {e.status === "upcoming" ? "Coming" : "Wrapped"} &middot; {e.when}
+                </p>
+                <h3 className="display mt-2 text-3xl">{e.title}</h3>
+                <p className={`mt-3 ${e.status === "upcoming" ? "text-crest" : "text-neutral-700"}`}>{e.summary}</p>
+              </div>
             </li>
           ))}
         </ul>
@@ -135,6 +135,13 @@ export default function Home() {
             <InstagramIcon /> Follow on Instagram
           </a>
         </div>
+        <ul className="grid grid-cols-3">
+          {[photos.legislatureRally, photos.jumpHit, photos.parkPickup].map((photo) => (
+            <li key={photo.src.src} className="relative aspect-square md:aspect-[4/3]">
+              <CoverPhoto photo={photo} sizes="33vw" />
+            </li>
+          ))}
+        </ul>
       </section>
     </>
   );
