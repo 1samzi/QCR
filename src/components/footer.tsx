@@ -17,10 +17,9 @@ export function PartnersStrip() {
               href={partner.instagram.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="block p-1 grayscale transition hover:grayscale-0"
+              className="block p-1 transition-opacity hover:opacity-80"
             >
-              {/* TODO: replace /public/godspeed.png with the real Godspeed logo */}
-              <Image src={partner.logo} alt={`${partner.name}, official partner (opens Instagram)`} width={180} height={60} />
+              <Image src={partner.logo} alt={`${partner.name}, official partner (opens Instagram)`} width={1200} height={463} sizes="220px" className="h-auto w-[220px]" />
             </a>
           </li>
         </ul>

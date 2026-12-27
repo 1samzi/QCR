@@ -54,6 +54,12 @@ export default async function ProductPage({ params }: PageProps<"/shop/[slug]">)
           <p className="eyebrow text-steel">{product.category}</p>
           <h1 className="display mt-1 text-4xl md:text-5xl">{product.name}</h1>
           <p className="mt-4 text-neutral-700">{product.description}</p>
+          <ul className="mt-4 list-disc space-y-1 pl-5 text-neutral-700">
+            {product.details.map((d) => (
+              <li key={d}>{d}</li>
+            ))}
+            <li>Colour: {product.colour}</li>
+          </ul>
 
           <AddToCartForm product={product} />
 

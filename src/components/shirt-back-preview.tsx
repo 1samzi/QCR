@@ -22,6 +22,7 @@ export function ShirtBackPreview({
           stroke="#8E8E8C"
           strokeWidth="3"
         />
+        <path d="M246 41 Q300 18 354 41 L360 62 Q300 84 240 62 Z" fill={body} stroke="#8E8E8C" strokeWidth="3" strokeLinejoin="round" />
         <text
           x="300"
           y="190"

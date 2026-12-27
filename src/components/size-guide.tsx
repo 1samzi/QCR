@@ -4,6 +4,8 @@ import { useRef } from "react";
 import { SIZE_GUIDE } from "@/data/products";
 import { CloseIcon } from "./icons";
 
+const inches = (n: number) => `${n} in (${Math.round(n * 2.54)} cm)`;
+
 export function SizeGuideButton() {
   const ref = useRef<HTMLDialogElement>(null);
   return (
@@ -31,7 +33,7 @@ export function SizeGuideButton() {
             <thead>
               <tr className="bg-ink text-white">
                 <th scope="col" className="p-2">Size</th>
-                <th scope="col" className="p-2">Chest</th>
+                <th scope="col" className="p-2">Chest width</th>
                 <th scope="col" className="p-2">Length</th>
               </tr>
             </thead>
@@ -39,13 +41,13 @@ export function SizeGuideButton() {
               {SIZE_GUIDE.map((r) => (
                 <tr key={r.size} className="border-b border-crest">
                   <th scope="row" className="p-2">{r.size}</th>
-                  <td className="p-2">{r.chest}</td>
-                  <td className="p-2">{r.length}</td>
+                  <td className="p-2">{inches(r.chestWidth)}</td>
+                  <td className="p-2">{inches(r.length)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
-          <p className="mt-4 text-xs text-neutral-600">Measurements are approximate. TODO: confirm with the manufacturer. Between sizes? Size up.</p>
+          <p className="mt-4 text-sm text-neutral-600">These are shirt measurements, not body measurements. Chest width is measured flat, from side to side. Length is from the top of the shoulder to the bottom hem. To find your size, lay a shirt you like flat and compare.</p>
         </div>
       </dialog>
     </>

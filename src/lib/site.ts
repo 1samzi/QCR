@@ -19,7 +19,7 @@ export const site = {
 export const partner = {
   name: "Godspeed",
   instagram: { handle: "@weargodspeed", url: "https://www.instagram.com/weargodspeed/" },
-  logo: "/godspeed.png", // TODO: replace with the real Godspeed logo
+  logo: "/godspeed.png",
   address: "TODO: Godspeed street address, Regina, SK", // TODO
 };
 

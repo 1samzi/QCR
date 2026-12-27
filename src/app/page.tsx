@@ -17,7 +17,10 @@ export default function Home() {
       <section className="on-dark relative overflow-hidden bg-ink text-white">
         <div className="relative aspect-[4/3] md:absolute md:inset-0 md:aspect-auto">
           <CoverPhoto photo={photos.summerRally} sizes="100vw" priority />
-          <div aria-hidden="true" className="absolute inset-0 hidden bg-linear-to-r from-ink/85 via-ink/55 via-35% to-transparent to-60% md:block" />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 hidden bg-linear-to-r from-ink/85 via-ink/55 via-35% to-transparent to-60% md:block"
+          />
         </div>
         <div className="container-x relative py-10 md:py-28 lg:py-36">
           <div>
@@ -55,7 +58,7 @@ export default function Home() {
 
       {/* Featured shirts */}
       <section className="container-x py-10" aria-label="Featured shirts">
-        <SectionHeading title="Club shirts" href="/shop" linkLabel="Shop all" />
+        <SectionHeading title="Godspeed x QCR" href="/shop" linkLabel="Shop all" />
         <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {featured.map((p) => (
             <ProductCard key={p.id} product={p} />
@@ -87,7 +90,14 @@ export default function Home() {
       <section className="container-x py-16" aria-labelledby="partner-heading">
         <div className="grid items-center gap-8 border-2 border-ink md:grid-cols-2">
           <div className="flex h-full items-center justify-center bg-white p-10">
-            <Image src={partner.logo} alt={`${partner.name} logo`} width={360} height={120} />
+            <Image
+              src={partner.logo}
+              alt={`${partner.name} logo`}
+              width={1200}
+              height={463}
+              sizes="(min-width: 768px) 480px, 80vw"
+              className="h-auto w-full max-w-[480px]"
+            />
           </div>
           <div className="on-dark h-full bg-ink p-8 text-white md:p-12">
             <p className="eyebrow mb-3 text-crest">Our partner</p>

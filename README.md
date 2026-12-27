@@ -59,11 +59,9 @@ Netlify also works with its Next.js runtime.
 
 ## TODO before launch
 
-- [ ] Godspeed logo: `public/godspeed.png`
 - [ ] Godspeed address: `partner.address` in `src/lib/site.ts`
 - [ ] GST registration number: `site.gstNumber` in `src/lib/site.ts`
-- [ ] Product photos: `public/products/*` (square), and fabric/fit copy in `src/data/products.ts`
-- [ ] Size guide measurements in `src/data/products.ts`
+- [ ] Product photos: `public/products/*` (square)
 - [ ] Event results
 - [ ] Switch Stripe to live keys
 

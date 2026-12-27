@@ -1,5 +1,5 @@
 // Generates placeholder images in /public. Run: node scripts/make-placeholders.mjs
-// TODO: replace public/godspeed.png and public/products/* with real artwork/photos.
+// TODO: replace public/products/* with real artwork/photos.
 import sharp from "sharp";
 import { mkdirSync, writeFileSync } from "node:fs";
 
@@ -14,12 +14,6 @@ const crest = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" 
   <text x="256" y="420" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="22" fill="#CFCFCD" letter-spacing="4">PLACEHOLDER</text>
 </svg>`;
 
-const godspeed = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="200" viewBox="0 0 600 200">
-  <rect width="600" height="200" fill="#fff"/>
-  <text x="300" y="118" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="78" fill="#111" letter-spacing="6">GODSPEED</text>
-  <text x="300" y="165" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#777" letter-spacing="6">LOGO PLACEHOLDER</text>
-</svg>`;
-
 const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="#111"/>
   <g transform="translate(90 115) scale(0.78)">${crest.replace(/<\/?svg[^>]*>/g, "")}</g>
@@ -29,14 +23,17 @@ const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" vi
 </svg>`;
 
 function shirt({ body, ink, label, back = false }) {
+  const line = `stroke="#8E8E8C" stroke-width="3" stroke-linejoin="round"`;
   const neck = back
-    ? `<path d="M250 70 Q300 92 350 70" fill="none" stroke="${ink}" stroke-width="5" opacity=".5"/>`
-    : `<path d="M250 70 Q300 130 350 70" fill="none" stroke="${ink}" stroke-width="6" opacity=".6"/>`;
+    ? `<path d="M246 71 Q300 48 354 71 L360 92 Q300 114 240 92 Z" fill="${body}" ${line}/>`
+    : `<path d="M246 71 Q300 48 354 71 L300 128 Z" fill="${body}" ${line}/>
+       <path d="M288 118 H312 V212 H288 Z" fill="${body}" ${line}/>
+       <path d="M246 71 L232 104 L272 142 L300 118 Z M354 71 L368 104 L328 142 L300 118 Z" fill="${body}" ${line}/>
+       <g fill="${ink}"><circle cx="300" cy="150" r="4"/><circle cx="300" cy="174" r="4"/><circle cx="300" cy="198" r="4"/></g>`;
   const art = back
-    ? `<text x="300" y="215" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="34" fill="${ink}" opacity=".35">NAME</text>
-       <text x="300" y="340" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="120" fill="${ink}" opacity=".35">00</text>`
-    : `<circle cx="365" cy="175" r="26" fill="none" stroke="${ink}" stroke-width="5"/>
-       <text x="365" y="183" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="20" fill="${ink}">Q</text>`;
+    ? `<text x="300" y="225" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="34" fill="${ink}" opacity=".35">NAME</text>
+       <text x="300" y="350" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="120" fill="${ink}" opacity=".35">00</text>`
+    : "";
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 600 600">
   <rect width="600" height="600" fill="#F3F3F2"/>
   <path d="M250 70 L180 88 L90 160 L135 235 L185 205 L185 520 L415 520 L415 205 L465 235 L510 160 L420 88 L350 70 Q300 100 250 70 Z" fill="${body}" stroke="#8E8E8C" stroke-width="3"/>
@@ -46,15 +43,15 @@ function shirt({ body, ink, label, back = false }) {
 }
 
 const variants = [
-  ["club-shirt-black", "#111111", "#FFFFFF"],
-  ["club-shirt-white", "#FFFFFF", "#111111"],
-  ["club-shirt-grey", "#CFCFCD", "#111111"],
+  ["vintage-polo-black", "#111111", "#FFFFFF"],
+  ["vintage-polo-white", "#FFFFFF", "#111111"],
+  ["vintage-polo-grey", "#CFCFCD", "#111111"],
 ];
 
 // The real crest and OG image now come from scripts/process-crest.mjs.
 void crest;
 void og;
-const jobs = [sharp(Buffer.from(godspeed)).png().toFile("public/godspeed.png")];
+const jobs = [];
 for (const [slug, body, ink] of variants) {
   jobs.push(sharp(Buffer.from(shirt({ body, ink, label: "FRONT" }))).jpeg({ quality: 82 }).toFile(`public/products/${slug}-front.jpg`));
   jobs.push(sharp(Buffer.from(shirt({ body, ink, label: "BACK", back: true }))).jpeg({ quality: 82 }).toFile(`public/products/${slug}-back.jpg`));
